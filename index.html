@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Único • Flores</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: radial-gradient(circle at top, #0f0f14, #050508);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      padding: 22px 48px;
+      font-size: 1.2rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff5fa2, #ffb86b);
+      color: #0a0a0a;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 40px rgba(255, 120, 170, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 10;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 60px rgba(255, 120, 170, 0.55);
+    }
+
+    .flower {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+    }
+
+    .petal {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: currentColor;
+      border-radius: 50% 50% 0 50%;
+      transform-origin: center;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-120vh) scale(1.4) rotate(720deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <button id="magicButton">Clique. Só uma vez.</button>
+
+  <script>
+    const button = document.getElementById('magicButton');
+    let activated = false;
+
+    button.addEventListener('click', () => {
+      if (activated) return;
+      activated = true;
+
+      button.textContent = 'Aceitas jantar comigo, quarta as 19h da noite?❤️';
+      button.style.pointerEvents = 'none';
+
+      const colors = ['#ff5fa2', '#ffd166', '#c77dff', '#ff9f1c', '#f1faee'];
+
+      const interval = setInterval(() => {
+        for (let i = 0; i < 6; i++) {
+          createFlower(colors[Math.floor(Math.random() * colors.length)]);
+        }
+      }, 120);
+
+      setTimeout(() => clearInterval(interval), 5000);
+    });
+
+    function createFlower(color) {
+      const flower = document.createElement('div');
+      flower.className = 'flower';
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.bottom = '-20px';
+      flower.style.color = color;
+      flower.style.animationDuration = 4 + Math.random() * 4 + 's';
+
+      const petals = 5 + Math.floor(Math.random() * 3);
+      for (let i = 0; i < petals; i++) {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.style.transform = `rotate(${(360 / petals) * i}deg) translate(10px)`;
+        flower.appendChild(petal);
+      }
+
+      document.body.appendChild(flower);
+
+      setTimeout(() => flower.remove(), 9000);
+    }
+  </script>
+</body>
+</html>
